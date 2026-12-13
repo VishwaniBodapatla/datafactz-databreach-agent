@@ -1,0 +1,36 @@
+# --- web API ---
+fastapi
+uvicorn[standard]
+
+# --- database ---
+sqlalchemy>=2
+alembic
+psycopg[binary]
+
+# --- settings / validation ---
+pydantic>=2
+pydantic-settings
+python-dotenv
+
+# --- cloud storage (S3) ---
+boto3
+
+# --- file parsing ---
+pypdf            # digital PDFs
+python-docx      # Word
+openpyxl         # Excel
+
+# --- OCR (scanned PDFs, images) ---
+pytesseract      # needs the Tesseract program installed separately
+pypdfium2        # turns PDF pages into images for OCR
+pillow           # image handling
+
+# --- testing ---
+pytest
+pdfplumber
+
+google-genai
+spacy
+
+openai
+anthropic

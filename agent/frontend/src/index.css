@@ -1,0 +1,46 @@
+/* Brand colors in one place. Swap these for the DataFactZ colors from your first two apps. */
+:root {
+  --brand: #0b3d91;
+  --brand-dark: #072a66;
+  --accent: #00a3a1;
+  --bg: #f4f6fa;
+  --card: #ffffff;
+  --text: #1c2333;
+  --muted: #6b7489;
+  --border: #dde2ec;
+  --high: #c62828;
+  --medium: #e08a00;
+  --low: #2e7d32;
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; }
+
+.layout { display: flex; min-height: 100vh; }
+
+.sidebar {
+  width: 220px;
+  background: var(--brand);
+  color: white;
+  padding: 20px 0;
+  flex-shrink: 0;
+}
+.brand { font-size: 22px; font-weight: 700; padding: 0 20px 24px; }
+.brand span { display: block; font-size: 13px; font-weight: 400; opacity: 0.8; }
+.sidebar nav a {
+  display: block;
+  padding: 10px 20px;
+  color: white;
+  text-decoration: none;
+  opacity: 0.85;
+}
+.sidebar nav a:hover { background: var(--brand-dark); opacity: 1; }
+.sidebar nav a.active { background: var(--brand-dark); border-left: 4px solid var(--accent); opacity: 1; }
+
+.content { flex: 1; padding: 28px 36px; overflow-x: auto; }
+h1 { margin-top: 0; font-size: 24px; }
+pre { background: var(--card); border: 1px solid var(--border); padding: 16px; border-radius: 8px; }
+.error { color: var(--high); }

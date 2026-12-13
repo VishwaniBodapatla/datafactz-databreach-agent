@@ -1,0 +1,81 @@
+# corpus.dev.yaml — a SMALL corpus for building and debugging the breach agent.
+# Every scenario from the brief is present, just fewer of each.
+# The full-size corpus is corpus.yaml (520 docs, 160 people).
+
+seed: 42
+strict: false                 # allow fewer than 500 docs / 150 people
+
+world:
+  people: 60
+  staff: 5
+  attribute_rates:
+    ssn: 0.75
+    dob: 0.90
+    drivers_license: 0.45
+    passport: 0.20
+    financial_account: 0.50
+    payment_card: 0.40
+    medical: 0.30
+    credentials: 0.35
+    address: 0.85
+    phone: 0.90
+    email: 0.95
+    health_insurance_id: 0.65   # member ID on insurance cards, claims and EOBs
+
+documents:
+  total: 100
+  file_type_mix:
+    pdf: 0.18
+    scanned_pdf: 0.12
+    docx: 0.15
+    xlsx: 0.07
+    csv: 0.07
+    eml: 0.20
+    html: 0.07
+    txt: 0.08
+    png: 0.06
+  # short = compact documents; long = realistic lengths (page-long letters,
+  # multi-page notes/policies, 3-5 message threads, exports with hundreds of rows)
+  content_length: long
+  pii_density:
+    none: 0.35
+    business_only: 0.10
+    single_person: 0.33
+    few_people: 0.12
+    many_people: 0.10
+
+edge_cases:
+  name_variants: 6
+  shared_name_pairs: 3
+  ambiguous_shared_pairs: 1
+  partial_id_chains: 4
+  roster_size: 30
+  small_rosters: 1
+  duplicate_attachments: 3
+
+traps:
+  ssn_like_order_numbers: 5
+  invalid_ssns: 3
+  luhn_failing_numbers: 3
+  test_records: 3
+  template_placeholders: 4
+  employee_signatures: true
+
+problem_files:
+  password_protected: 1
+  corrupt: 1
+  zero_byte: 1
+  wrong_extension: 1
+  spreadsheet_image: 1
+
+scans:
+  difficulty_mix:
+    clean: 0.4
+    medium: 0.4
+    hard: 0.2
+
+policy:
+  employee_signature_is_exposure: false
+  report_unrecoverable_separately: true
+
+fixed_timestamp: "2024-03-15T09:30:00"

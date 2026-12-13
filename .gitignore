@@ -1,0 +1,49 @@
+# ---- Generated data (reproducible from generator/ + seed: never commit) ----
+generator/out_dev/
+generator/out_full/
+out/
+out_*/
+
+# ---- Pipeline output (logs/reports can contain names and masked values from the corpus) ----
+logs/
+*.log
+agent/backend/reports/
+
+# ---- Secrets ----
+.env
+*.env
+.env.*
+!.env.example
+
+# ---- Python ----
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# ---- Jupyter ----
+.ipynb_checkpoints/
+
+# ---- Frontend ----
+node_modules/
+dist/
+dist-ssr/
+build/
+.next/
+.vite/
+*.local
+npm-debug.log*
+yarn-error.log*
+
+# ---- Local / personal files ----
+_old_paste/
+*.zip
+~$*
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

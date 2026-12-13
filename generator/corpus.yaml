@@ -1,0 +1,102 @@
+# corpus.yaml — the settings for one synthetic breach dump.
+# Change numbers here, not in the code.
+
+seed: 42                      # the "magic dice". Same seed = same corpus, every time.
+
+world:
+  people: 160                 # unique fake individuals (brief requires 150+)
+  staff: 8                    # fake employees of the breached company (appear in email signatures)
+  # Chance that a person HAS each kind of data. Not everyone has a passport.
+  attribute_rates:
+    ssn: 0.75
+    dob: 0.90
+    drivers_license: 0.45
+    passport: 0.20
+    financial_account: 0.50
+    payment_card: 0.40
+    medical: 0.30
+    credentials: 0.35
+    address: 0.85
+    phone: 0.90
+    email: 0.95
+    health_insurance_id: 0.65   # member ID on insurance cards, claims and EOBs
+
+documents:
+  total: 520                  # top-level files in the dump (brief requires 500+)
+  # Share of each file type. Must add up to 1.0.
+  file_type_mix:
+    pdf: 0.18                 # digital PDF
+    scanned_pdf: 0.12         # image-only PDF (needs OCR)
+    docx: 0.15
+    xlsx: 0.07
+    csv: 0.07
+    eml: 0.20                 # emails, many with attachments
+    html: 0.07
+    txt: 0.08
+    png: 0.06                 # screenshots
+  # How much personal data each document carries. Must add up to 1.0.
+  # A real dump is mostly boring; clean docs test precision AND let you
+  # show cost savings (cheap triage skips them without an LLM call).
+  # short = compact documents; long = realistic lengths (page-long letters,
+  # multi-page notes/policies, 3-5 message threads, exports with hundreds of rows)
+  content_length: long
+  pii_density:
+    none: 0.35                # policies, meeting notes, newsletters, menus — zero PII
+    business_only: 0.10       # vendor invoices, staff-only memos — looks like PII, isn't individuals' PII
+    single_person: 0.33       # one affected individual (HR letter, claim, support email)
+    few_people: 0.12          # 2-5 people (email thread, small claim batch)
+    many_people: 0.10         # exports: CRM cases, claims extracts, incidents, payroll (hundreds of rows)
+
+# Deliberate traps for the extraction + entity-resolution system.
+
+
+# -----------------------------*****************-----------------------------------------------------------------
+
+# --> "The edge cases, traps, and problem files are currently configured as fixed numbers rather than percentages. 
+#     If we increase the dataset size significantly, these scenarios will become relatively rarer, 
+#  so a future improvement would be to make selected values scale dynamically with the corpus size to maintain consistent test coverage."
+
+# -----------------------------*****************-----------------------------------------------------------------
+
+edge_cases:
+  name_variants: 30           # people who appear under 2-4 different names
+  shared_name_pairs: 10       # pairs of DIFFERENT people with the same full name
+  ambiguous_shared_pairs: 3   # of those, pairs with no distinguishing evidence -> expected outcome is "review"
+  partial_id_chains: 15       # full SSN in one doc, only "last 4" + a name variant in another
+  roster_size: 80             # one spreadsheet exposing this many people at once
+  small_rosters: 4            # extra multi-person CSV/XLSX files (10-25 people each)
+  duplicate_attachments: 12   # identical attachment reused across emails (tests dedupe)
+
+traps:                        # look like PII, are NOT PII
+  ssn_like_order_numbers: 25
+  invalid_ssns: 10            # area 000 / 666 / 9xx
+  luhn_failing_numbers: 10    # 16-digit numbers that fail the card checksum
+  test_records: 8             # "TEST USER", sample rows
+  template_placeholders: 8    # {{FIRST_NAME}}, XXX-XX-XXXX
+  employee_signatures: true   # staff contact info in signatures (see policy below)
+
+problem_files:
+  password_protected: 4
+  corrupt: 4
+  zero_byte: 3
+  wrong_extension: 4
+  spreadsheet_image: 3        # a photo of a spreadsheet, saved as PNG
+
+scans:
+  # How damaged the scanned pages look. Recorded per document so you can
+  # measure OCR accuracy by difficulty later.
+  difficulty_mix:
+    clean: 0.4
+    medium: 0.4
+    hard: 0.2
+
+policy:
+  # Decision you must defend in the design doc: is a staff member's own
+  # signature block an "exposure"? Default: no — it's a trap.
+  employee_signature_is_exposure: false
+  # PII inside a file nobody can open (encrypted / corrupt) is recorded
+  # with recoverable=false, and the gold table is produced both ways.
+  report_unrecoverable_separately: true
+
+# Fixed date written into every file's metadata so reruns are byte-identical.
+fixed_timestamp: "2024-03-15T09:30:00"
